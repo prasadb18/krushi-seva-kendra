@@ -41,8 +41,21 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
 export const useLang = () => useContext(LangContext);
 
+type Vars = Record<string, string | number>;
+const fmt = (s: string, vars?: Vars) => s.replace(/\{(\w+)\}/g, (m, name) => String(vars?.[name] ?? m));
+
+// t(key) is the label in the farmer's language. t.en(key) is the small English line the design shows
+// under Marathi/Hindi labels; it is null when the app is already in English.
 export function useT() {
   const { lang } = useLang();
-  return (key: TKey, vars?: Record<string, string | number>) =>
-    dicts[lang][key].replace(/\{(\w+)\}/g, (m, name) => String(vars?.[name] ?? m));
+  return Object.assign((key: TKey, vars?: Vars) => fmt(dicts[lang][key], vars), {
+    en: (key: TKey, vars?: Vars) => (lang === 'en' ? null : fmt(en[key], vars)),
+    lang,
+  });
+}
+
+// Pick a language from DB jsonb text ({"mr": ..., "hi": ..., "en": ...}), falling back to Marathi.
+export function useL() {
+  const { lang } = useLang();
+  return (text: Partial<Record<Lang, string>> | null | undefined) => text?.[lang] || text?.mr || '';
 }

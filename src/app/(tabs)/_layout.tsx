@@ -1,38 +1,34 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
-import type { ComponentProps } from 'react';
-import { useT, type TKey } from '@/i18n';
-import { colors } from '@/theme';
-
-const TABS: { name: string; title: TKey; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
-  { name: 'index', title: 'tab.home', icon: 'home' },
-  { name: 'doctor', title: 'tab.doctor', icon: 'medkit' },
-  { name: 'cart', title: 'tab.cart', icon: 'cart' },
-  { name: 'khata', title: 'tab.khata', icon: 'book' },
-  { name: 'profile', title: 'tab.profile', icon: 'person' },
-];
+import { Link, Tabs } from 'expo-router';
+import { Pressable } from 'react-native';
+import { Icon } from '@/components/Icon';
+import { TABS, TabBar } from '@/components/TabBar';
+import { useT } from '@/i18n';
+import { colors, TAP, type } from '@/theme';
 
 export default function TabLayout() {
   const t = useT();
   return (
     <Tabs
+      tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontSize: 13 },
         headerStyle: { backgroundColor: colors.primary },
         headerTintColor: colors.onPrimary,
+        headerTitleStyle: { ...type.title2, color: colors.onPrimary },
+        sceneStyle: { backgroundColor: colors.background },
+        headerRight: () => (
+          <Link href="/profile" asChild>
+            <Pressable
+              accessibilityLabel={t('profile.title')}
+              style={{ width: TAP, height: TAP, alignItems: 'center', justifyContent: 'center', marginRight: 4 }}
+            >
+              <Icon name="user" color={colors.onPrimary} />
+            </Pressable>
+          </Link>
+        ),
       }}
     >
-      {TABS.map((tab) => (
-        <Tabs.Screen
-          key={tab.name}
-          name={tab.name}
-          options={{
-            title: t(tab.title),
-            tabBarIcon: ({ color }) => <Ionicons name={tab.icon} size={26} color={color as string} />,
-          }}
-        />
+      {Object.entries(TABS).map(([name, meta]) => (
+        <Tabs.Screen key={name} name={name} options={{ title: name === 'index' ? t('app.name') : t(meta.label) }} />
       ))}
     </Tabs>
   );

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Cart · कार्ट</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A; display: flex; flex-direction: column">
+
+<header style="height: 72px; flex: 0 0 72px; box-sizing: border-box; padding: 12px 12px 8px 8px; display: flex; align-items: center; gap: 4px; background: #FBF8F1; border-bottom: 1px solid #EAE3D4">
+<a href="Main.dc.html" aria-label="मागे · Back" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #23201A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 21px; font-weight: 700; line-height: 26px">कार्ट</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">Cart · {{countText}}</span></h1>
+<button aria-label="कार्ट WhatsApp वर दुकानाला पाठवा · Send cart to shop on WhatsApp" style="height: 48px; padding: 0 14px; border-radius: 24px; border: 1.5px solid #2E6B34; background: #FFFFFF; color: #2E6B34; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>विचारा</button>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ lines }}" as="p" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px">
+<a href="ProductDetail.dc.html" aria-label="{{ p.name }}" style="position: relative; width: 72px; height: 84px; flex: 0 0 72px; border-radius: 12px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ p.isBag }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="48" height="60" viewBox="0 0 64 80"><path d="M10 9q22-6 44 0v63q-22 6-44 0z" fill="{{p.c1}}"/><rect x="15" y="28" width="34" height="26" rx="3" fill="#FFFFFF"/><text x="32" y="45" text-anchor="middle" font-family="Mukta, sans-serif" font-size="10" font-weight="800" fill="{{p.c1}}">{{p.packText}}</text></svg></sc-if>
+<sc-if value="{{ p.isBottle }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="44" height="58" viewBox="0 0 64 80"><rect x="24" y="2" width="16" height="10" rx="2" fill="#23201A"/><rect x="26.5" y="12" width="11" height="6" fill="{{p.c1}}"/><rect x="12" y="18" width="40" height="60" rx="9" fill="{{p.c1}}"/><rect x="16" y="30" width="32" height="36" rx="4" fill="#FFFFFF"/><rect x="20" y="35" width="24" height="5" rx="2.5" fill="{{p.c1}}"/></svg></sc-if>
+</a>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 700; line-height: 22px">{{p.name}}</span>
+<span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">{{p.sub}}</span>
+<sc-if value="{{ p.hasTox }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 4px; display: flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0 8px 0 4px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DCD3C1; font-size: 12px; font-weight: 700; line-height: 14px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 15 8 8 15 1 8z" fill="#FFFFFF"/><path d="M1 8h14l-7 7z" fill="{{p.toxColor}}"/><path d="M8 1 15 8 8 15 1 8z" fill="none" stroke="#23201A" stroke-width="1"/></svg>{{p.toxName}}</span></sc-if>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<div role="group" aria-label="{{ p.qtyLabel }}" style="height: 48px; box-sizing: border-box; border: 1.5px solid #DCD3C1; border-radius: 12px; display: flex; align-items: center">
+<button onClick="{{ p.dec }}" aria-label="एक कमी करा · Decrease" style="width: 44px; height: 44px; border: 0; background: transparent; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<span style="min-width: 28px; text-align: center; font-size: 19px; font-weight: 800">{{p.qty}}</span>
+<button onClick="{{ p.inc }}" aria-label="एक वाढवा · Increase" style="width: 44px; height: 44px; border: 0; background: transparent; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<button onClick="{{ p.remove }}" aria-label="{{ p.removeLabel }}" style="width: 48px; height: 48px; border-radius: 12px; border: 0; background: #F6F1E7; color: #5E574B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+<span style="flex: 1; display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 19px; font-weight: 800; line-height: 24px">₹{{p.lineTotal}}</span><sc-if value="{{ p.hasMrp }}" hint-placeholder-val="{{ true }}"><s style="font-size: 13px; line-height: 16px; color: #5E574B">₹{{p.lineMrp}}</s></sc-if></span>
+</div>
+</article>
+</sc-for>
+
+<sc-if value="{{ hasPesticide }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; align-items: flex-start; background: #FDECE3; color: #8A2C08; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 22px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="flex: 0 0 20px; margin-top: 1px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18zM12 10v4M12 17h.01"/></svg><span>या ऑर्डरमध्ये कीटकनाशक आहे. वापरापूर्वी लेबल वाचा आणि हातमोजे, मास्क वापरा.</span></div>
+</sc-if>
+
+<section aria-label="बिल तपशील · Bill details" style="background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700">बिल तपशील <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Bill details</span></h2>
+<div style="display: flex; justify-content: space-between; font-size: 16px; line-height: 22px"><span style="color: #5E574B">एकूण MRP</span><span>₹{{mrpTotal}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 16px; line-height: 22px"><span style="color: #5E574B">दुकानाची सूट</span><span style="color: #1F4A24; font-weight: 700">− ₹{{saving}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 16px; line-height: 22px"><span style="color: #5E574B">डिलिव्हरी</span><span style="color: #5E574B">पुढील पायरीत</span></div>
+<div style="height: 1px; background: #EAE3D4"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 18px; font-weight: 700">एकूण · Total</span><span style="font-size: 24px; font-weight: 800">₹{{total}}</span></div>
+<span style="font-size: 13px; line-height: 18px; color: #5E574B">सर्व किंमती GST सह · GST बिल ऑर्डरसोबत मिळेल · नमुना किंमती</span>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="width: 128px; height: 128px; border-radius: 64px; background: #F3EBE2; color: #6B4423; display: flex; align-items: center; justify-content: center; margin-bottom: 12px"><svg aria-hidden="true" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2M9 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/></svg></span>
+<h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700">कार्ट रिकामी आहे</h2>
+<span style="font-size: 15px; font-weight: 500; line-height: 20px; color: #5E574B">Your cart is empty</span>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 24px; color: #5E574B">मागील ऑर्डर पुन्हा मागवा किंवा यादीचा फोटो दुकानाला पाठवा.</p>
+<div style="align-self: stretch; margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+<a href="Main.dc.html" style="height: 56px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 18px; font-weight: 700; line-height: 22px">खरेदी सुरू करा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Start shopping</span></a>
+<a href="TrackOrder.dc.html" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #6B4423; background: #FFFFFF; color: #6B4423; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 3v4h-4M20 12a8 8 0 0 1-14 5.3M4 21v-4h4"/></svg><span style="display: flex; flex-direction: column; align-items: flex-start"><span style="font-size: 17px; font-weight: 700; line-height: 21px">पुन्हा मागवा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Order again</span></span></a>
+</div>
+<div style="align-self: stretch; margin-top: 16px; background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+<span style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 20px">यादीचा फोटो WhatsApp करा</span><span style="font-size: 13px; font-weight: 500; line-height: 18px; color: #5E574B">Send your handwritten list – the shop builds the cart</span></span>
+<button aria-label="WhatsApp वर यादी पाठवा · Send list on WhatsApp" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; border: 0; background: #2E6B34; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></button>
+</div>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 0 0 auto; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #EAE3D4; box-shadow: 0 -4px 16px rgba(60,40,20,0.08); padding: 10px 16px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 22px; font-weight: 800; line-height: 26px">₹{{total}}</span><span style="font-size: 13px; font-weight: 600; line-height: 16px; color: #1F4A24">₹{{saving}} बचत · {{countText}}</span></span>
+<a href="Checkout.dc.html" style="height: 56px; box-sizing: border-box; padding: 0 20px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 700; line-height: 22px">पुढे जा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Checkout</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</sc-if>
+
+<nav aria-label="मुख्य मेनू · Main menu" style="position: relative; height: 80px; flex: 0 0 80px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #EAE3D4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">मुख्य</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Home</span></a>
+<a href="Category.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">प्रकार</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Categories</span></a>
+<a href="#" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #23201A"><span style="position: absolute; top: -24px; left: 50%; margin-left: -30px; width: 60px; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F2B705; border: 4px solid #FBF8F1; box-shadow: 0 4px 12px rgba(60,40,0,0.2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16zM4 20l6-6M13 8v5M10.5 10.5h5"/></svg></span><span style="font-size: 14px; font-weight: 700; line-height: 18px">पीक सल्ला</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #5E574B">Crop Doctor</span></a>
+<a href="Cart.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #1F4A24"><span style="position: relative; width: 56px; height: 30px; border-radius: 15px; background: #E8F1E6; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2M9 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/></svg><sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -4px; right: 6px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 10px; background: #F2B705; color: #23201A; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center">{{unitCount}}</span></sc-if></span><span style="font-size: 14px; font-weight: 700; line-height: 18px">कार्ट</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Cart</span></a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a1 1 0 0 1 1-1h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h12M9 7h6M9 10h4"/></svg></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">खाते</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Khata</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["items","empty"],"default":"items"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const forcedEmpty = (this.props.view ?? 'items') === 'empty';
+    const fmt = (n) => n.toLocaleString('en-IN');
+    const base = [
+      { id: 'imida', name: 'इमिडाक्लोप्रिड 17.8% SL', sub: '250 ml · कीटकनाशक', price: 245, mrp: 290, kind: 'bottle', c1: '#2D4E7A', tint: '#EAF0F7', tox: '#F6D10E', toxName: 'पिवळा · अति विषारी' },
+      { id: 'urea', name: 'युरिया 46% N', sub: '45 kg बॅग · खत', price: 267, mrp: 267, kind: 'bag', c1: '#2E6B34', packText: 'UREA', tint: '#EEF3EA' },
+      { id: 'npk', name: 'NPK 10:26:26', sub: '50 kg बॅग · खत', price: 1470, mrp: 1550, kind: 'bag', c1: '#6B4423', packText: '10:26:26', tint: '#F3EBE2' }
+    ];
+    const qty = s.qty || { imida: 1, urea: 2, npk: 1 };
+    const live = forcedEmpty ? [] : base.filter((b) => (qty[b.id] || 0) > 0);
+    const setQ = (id, n) => this.setState({ qty: Object.assign({}, qty, { [id]: n }) });
+    let total = 0, mrpTotal = 0, units = 0;
+    const lines = live.map((b) => {
+      const q = qty[b.id];
+      total += b.price * q; mrpTotal += b.mrp * q; units += q;
+      return Object.assign({}, b, {
+        qty: q,
+        lineTotal: fmt(b.price * q), lineMrp: fmt(b.mrp * q), hasMrp: b.mrp > b.price,
+        isBag: b.kind === 'bag', isBottle: b.kind === 'bottle',
+        hasTox: !!b.tox, toxColor: b.tox || '',
+        qtyLabel: b.name + ' संख्या',
+        removeLabel: b.name + ' काढा · Remove',
+        dec: () => setQ(b.id, Math.max(1, q - 1)),
+        inc: () => setQ(b.id, q + 1),
+        remove: () => setQ(b.id, 0)
+      });
+    });
+    const has = lines.length > 0;
+    return {
+      hasItems: has,
+      isEmpty: !has,
+      lines,
+      hasPesticide: lines.some((l) => l.hasTox),
+      countText: has ? lines.length + ' वस्तू' : 'रिकामी',
+      unitCount: units,
+      total: fmt(total),
+      mrpTotal: fmt(mrpTotal),
+      saving: fmt(mrpTotal - total)
+    };
+  }
+}
+</script>
+</body>
+</html>

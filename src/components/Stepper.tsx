@@ -1,13 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useT } from '@/i18n';
-import { colors, font, radius, TAP } from '@/theme';
+import { colors, MAIN_ACTION, radius, TAP, weight } from '@/theme';
+import { Icon } from './Icon';
 
 type Props = { value: number; onChange: (v: number) => void; min?: number; max?: number };
 
-export function Stepper({ value, onChange, min = 0, max = 99 }: Props) {
+export function Stepper({ value, onChange, min = 1, max = 99 }: Props) {
   const t = useT();
-  const btn = (icon: 'remove' | 'add', next: number, label: string) => {
+  const btn = (icon: 'minus' | 'plus', next: number, label: string) => {
     const disabled = next < min || next > max;
     return (
       <Pressable
@@ -18,30 +18,32 @@ export function Stepper({ value, onChange, min = 0, max = 99 }: Props) {
         onPress={() => onChange(next)}
         style={[styles.btn, disabled && { opacity: 0.3 }]}
       >
-        <Ionicons name={icon} size={24} color={colors.onPrimary} />
+        <Icon name={icon} size={22} color={colors.text} strokeWidth={2.6} />
       </Pressable>
     );
   };
   return (
-    <View style={styles.row}>
-      {btn('remove', value - 1, t('common.decrease'))}
+    <View style={styles.group} accessibilityLabel={t('common.quantity')}>
+      {btn('minus', value - 1, t('common.decrease'))}
       <Text style={styles.value} accessibilityLiveRegion="polite">
         {value}
       </Text>
-      {btn('add', value + 1, t('common.increase'))}
+      {btn('plus', value + 1, t('common.increase'))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
-  btn: {
-    width: TAP,
-    height: TAP,
-    borderRadius: radius,
-    backgroundColor: colors.primary,
+  group: {
+    height: MAIN_ACTION,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    borderWidth: 1.5,
+    borderColor: colors.borderStrong,
+    borderRadius: radius.button,
+    backgroundColor: colors.surface,
   },
-  value: { ...font.title, minWidth: TAP, textAlign: 'center' },
+  btn: { width: TAP, height: 52, alignItems: 'center', justifyContent: 'center' },
+  value: { ...weight(800), fontSize: 20, lineHeight: 26, minWidth: 28, textAlign: 'center', color: colors.text },
 });

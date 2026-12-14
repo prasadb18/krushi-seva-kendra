@@ -1,17 +1,34 @@
 import { StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { useT } from '@/i18n';
-import { font, space, toxicityColors } from '@/theme';
+import { colors, toxicityColors, weight } from '@/theme';
 
 export type Toxicity = keyof typeof toxicityColors;
 
-// Colour plus text: colour alone is not enough (colour-blind users, sunlight glare).
-export function ToxicityBadge({ level }: { level: Toxicity }) {
-  const t = useT();
-  const c = toxicityColors[level];
+// The Indian label mark: an inverted triangle of the toxicity colour inside a diamond.
+export function ToxDiamond({ level, size = 16 }: { level: Toxicity; size?: number }) {
   return (
-    <View style={[styles.badge, { backgroundColor: c.bg }]}>
-      <View style={[styles.triangle, { borderBottomColor: c.fg }]} />
-      <Text style={[styles.label, { color: c.fg }]}>{t(`toxicity.${level}`)}</Text>
+    <Svg width={size} height={size} viewBox="0 0 16 16">
+      <Path d="M8 1 15 8 8 15 1 8z" fill="#FFFFFF" />
+      <Path d="M1 8h14l-7 7z" fill={toxicityColors[level]} />
+      <Path d="M8 1 15 8 8 15 1 8z" fill="none" stroke={colors.text} strokeWidth={1} />
+    </Svg>
+  );
+}
+
+// Full badge: "पिवळा · अति विषारी". compact: colour name only, for the corner of a product image
+// (the screen reader still hears the level).
+export function ToxicityBadge({ level, compact }: { level: Toxicity; compact?: boolean }) {
+  const t = useT();
+  const full = `${t(`toxColor.${level}`)} · ${t(`toxicity.${level}`)}`;
+  return (
+    <View
+      accessible
+      accessibilityLabel={full}
+      style={[styles.badge, compact ? styles.compact : styles.full]}
+    >
+      <ToxDiamond level={level} size={compact ? 16 : 20} />
+      <Text style={[styles.text, compact && styles.compactText]}>{compact ? t(`toxColor.${level}`) : full}</Text>
     </View>
   );
 }
@@ -21,19 +38,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    gap: space.sm,
-    paddingHorizontal: space.md,
-    paddingVertical: space.xs,
-    borderRadius: 6,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
   },
-  triangle: {
-    width: 0,
-    height: 0,
-    borderLeftWidth: 7,
-    borderRightWidth: 7,
-    borderBottomWidth: 12,
-    borderLeftColor: 'transparent',
-    borderRightColor: 'transparent',
-  },
-  label: { ...font.small, fontWeight: '700' },
+  full: { height: 32, gap: 6, paddingLeft: 6, paddingRight: 12, borderRadius: 16, borderColor: colors.borderStrong },
+  compact: { height: 24, gap: 4, paddingLeft: 4, paddingRight: 8, borderRadius: 12, borderColor: colors.border },
+  text: { ...weight(700), fontSize: 14, lineHeight: 18, color: colors.text },
+  compactText: { fontSize: 12, lineHeight: 14 },
 });

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Farm profile · शेताची माहिती</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#2E6B34}a:hover{color:#1F4A24}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A">
+<header style="position: absolute; top: 0; left: 0; right: 0; height: 72px; box-sizing: border-box; padding: 12px 16px 8px 8px; display: flex; align-items: center; gap: 4px; background: #FBF8F1; border-bottom: 1px solid #EAE3D4">
+<a href="Login.dc.html" aria-label="मागे · Back" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #23201A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; display: flex; flex-direction: column"><span style="font-size: 21px; font-weight: 700; line-height: 26px">शेताची माहिती</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">Farm profile</span></h1>
+<span style="padding: 4px 10px; border-radius: 10px; background: #E8F1E6; color: #1F4A24; font-size: 14px; font-weight: 700">पायरी 2/2</span>
+</header>
+
+<main style="position: absolute; top: 72px; left: 0; right: 0; bottom: 120px; overflow-y: auto; scrollbar-width: none">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #5E574B">तुमच्या पिकांनुसार योग्य बियाणे, खते आणि औषधे दाखवू.</p>
+
+<label style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 700; line-height: 22px">नाव <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Name</span></span>
+<span style="height: 56px; box-sizing: border-box; border: 1.5px solid #DCD3C1; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; padding: 0 4px 0 14px; gap: 8px">
+<input type="text" autocomplete="name" placeholder="उदा. रमेश पाटील" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 600; color: #23201A">
+<button aria-label="बोलून नाव सांगा · Speak your name" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; border: 0; background: #F2B705; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+</span>
+</label>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 700; line-height: 22px">गाव <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Village</span></span>
+<div role="radiogroup" aria-label="गाव · Village" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ villages }}" as="v" hint-placeholder-count="4">
+<button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: {{v.border}}; background: {{v.bg}}; color: {{v.fg}}; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px">{{v.name}}</button>
+</sc-for>
+<button style="height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: 1.5px dashed #6B4423; background: transparent; color: #6B4423; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>दुसरे गाव</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 700; line-height: 22px">एकूण शेती <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Total farm land</span></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="एकर · Acres" style="height: 64px; box-sizing: border-box; border: 1.5px solid #DCD3C1; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center">
+<button onClick="{{ lessAcre }}" aria-label="अर्धा एकर कमी · Half acre less" style="width: 56px; height: 60px; border: 0; background: transparent; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<span aria-live="polite" style="min-width: 72px; text-align: center; display: flex; flex-direction: column; align-items: center"><span style="font-size: 26px; font-weight: 800; line-height: 30px">{{acres}}</span><span style="font-size: 13px; font-weight: 600; line-height: 16px; color: #5E574B">एकर</span></span>
+<button onClick="{{ moreAcre }}" aria-label="अर्धा एकर जास्त · Half acre more" style="width: 56px; height: 60px; border: 0; background: transparent; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<span style="flex: 1; font-size: 14px; line-height: 20px; color: #5E574B">½ एकरने बदला · Steps of half an acre</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700; line-height: 22px">कोणती पिके घेता? <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Crops you grow</span></span><span style="font-size: 14px; line-height: 20px; color: #5E574B">सर्व लागू पिके निवडा · Pick all that apply</span></span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ crops }}" as="c" hint-placeholder-count="9">
+<button aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="position: relative; height: 108px; box-sizing: border-box; border-radius: 16px; border: {{c.border}}; background: {{c.bg}}; font-family: inherit; color: #23201A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0">
+<span style="width: 44px; height: 44px; border-radius: 22px; background: {{c.iconBg}}; color: {{c.iconFg}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.d }}"/></svg></span>
+<span style="font-size: 16px; font-weight: 700; line-height: 20px">{{c.mr}}</span>
+<span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #5E574B">{{c.en}}</span>
+<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 11px; background: #2E6B34; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</main>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #EAE3D4; box-shadow: 0 -4px 16px rgba(60,40,20,0.08); padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="height: 56px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px"><span style="display: flex; flex-direction: column; align-items: center"><span style="font-size: 18px; font-weight: 700; line-height: 22px">सुरू करा · {{cropCount}} पिके</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Start shopping</span></span></a>
+<a href="Main.dc.html" style="height: 36px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #5E574B">नंतर भरा · Skip for now</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const village = s.village || 'वडगाव';
+    const acres = s.acres ?? 4;
+    const picked = s.crops || { onion: true, gram: true };
+    const crops = [
+      ['cotton', 'कापूस', 'Cotton', 'M9 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 16v5'],
+      ['soy', 'सोयाबीन', 'Soybean', 'M5 19C5 11 10 5 19 5c0 9-5 14-14 14zM8.5 14.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M12.5 10.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0'],
+      ['onion', 'कांदा', 'Onion', 'M12 3c0 3 6 5.5 6 11a6 6 0 0 1-12 0c0-5.5 6-8 6-11zM12 20v2M9.5 20.5 8.5 22M14.5 20.5l1 1.5M12 9c-1.5 2-2 4-2 6'],
+      ['cane', 'ऊस', 'Sugarcane', 'M9 3v18M15 3v18M9 8h6M9 14h6M15 6l4-2M9 11 5 9M15 17l3 1'],
+      ['tomato', 'टोमॅटो', 'Tomato', 'M12 7a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM12 7V4M8.5 6.5 12 8l3.5-1.5'],
+      ['wheat', 'गहू', 'Wheat', 'M12 22V8M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zM12 8c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3.5-2.5-3.5-4.5 2 .5 3.5 2.5 3.5 4.5zM12 13c2-1 3.5-2.5 3.5-4.5-2 .5-3.5 2.5-3.5 4.5zM12 18c-2-1-3.5-2.5-3.5-4.5 2 .5 3.5 2.5 3.5 4.5zM12 18c2-1 3.5-2.5 3.5-4.5-2 .5-3.5 2.5-3.5 4.5z'],
+      ['gram', 'हरभरा', 'Gram', 'M12 5a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM12 5c-1.5 2-1.5 4 .5 5.5M9 13.5c1 1.5 3 2 5 1'],
+      ['tur', 'तूर', 'Tur', 'M3 17c4-1 6-5 10-7s6-3 8-3c-1 4-4 9-9 10.5S5 18.5 3 17zM9 14h.01M12.5 11.5h.01M16 9.5h.01'],
+      ['other', 'इतर', 'Other', 'M12 5v14M5 12h14']
+    ];
+    return {
+      acres: String(acres),
+      lessAcre: () => this.setState({ acres: Math.max(0.5, acres - 0.5) }),
+      moreAcre: () => this.setState({ acres: acres + 0.5 }),
+      cropCount: Object.keys(picked).filter((k) => picked[k]).length,
+      villages: ['वडगाव', '[गाव 2]', '[गाव 3]', '[गाव 4]'].map((name) => {
+        const on = name === village;
+        return {
+          name, on,
+          border: on ? '2px solid #2E6B34' : '1.5px solid #DCD3C1',
+          bg: on ? '#2E6B34' : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#23201A',
+          pick: () => this.setState({ village: name })
+        };
+      }),
+      crops: crops.map(([id, mr, en, d]) => {
+        const on = !!picked[id];
+        return {
+          mr, en, d, on,
+          border: on ? '2px solid #2E6B34' : '1.5px solid #DCD3C1',
+          bg: on ? '#E8F1E6' : '#FFFFFF',
+          iconBg: on ? '#FFFFFF' : '#F3EBE2',
+          iconFg: on ? '#2E6B34' : '#6B4423',
+          toggle: () => this.setState({ crops: Object.assign({}, picked, { [id]: !on }) })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

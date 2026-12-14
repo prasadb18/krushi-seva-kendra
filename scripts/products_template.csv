@@ -1,0 +1,4 @@
+product_code,category,brand,name_mr,name_hi,name_en,ingredient,toxicity,dose_per_acre,water_per_acre,dose_per_pump,waiting_days,label_verified,crops,pests,pack_size,mrp,price,stock,images
+SAMPLE-IMIDA,insecticides,[Brand],इमिडाक्लोप्रिड 17.8% SL,इमिडाक्लोप्रिड 17.8% SL,Imidacloprid 17.8% SL,Imidacloprid 17.8% SL (200 g/L),yellow,[from label],200 L,[from label],[from label],no,"cotton,chilli","aphids,jassids",250 ml,290,245,10,
+SAMPLE-IMIDA,,,,,,,,,,,,,,,500 ml,540,460,4,
+SAMPLE-UREA,fertilizers,[Brand],युरिया 46% N,यूरिया 46% N,Urea 46% N,,,,,,,,"wheat,onion",,45 kg,267,267,50,

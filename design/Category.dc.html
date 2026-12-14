@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Category list · कीटकनाशके</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A; display: flex; flex-direction: column">
+
+<header style="height: 72px; flex: 0 0 72px; box-sizing: border-box; padding: 12px 8px 8px; display: flex; align-items: center; gap: 4px; background: #FBF8F1; border-bottom: 1px solid #EAE3D4">
+<a href="Main.dc.html" aria-label="मागे · Back" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #23201A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0zM12 10v8M8 13H4M20 13h-4M8 17l-3 2M16 17l3 2M8 10 5 8M16 10l3-2M10 6 8.5 3.5M14 6l1.5-2.5"/></svg></span>
+<h1 style="margin: 0 0 0 6px; flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 21px; font-weight: 700; line-height: 26px">कीटकनाशके</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">Insecticides</span></h1>
+<button aria-label="शोधा · Search" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; border: 0; background: transparent; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM20 20l-4-4"/></svg></button>
+<button aria-label="दुकानाला कॉल करा · Call the shop" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; border: 0; background: #FDF1C7; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+</header>
+
+<sc-if value="{{ isOffline }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: 0 0 auto; background: #23201A; color: #FFFFFF; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 12px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: 0 0 24px" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 5-3M22 8.5A15 15 0 0 0 11 4.6M5 12.5a10 10 0 0 1 4-2.4M19 12.5a10 10 0 0 0-3-2M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 20px">इंटरनेट नाही · जतन केलेली यादी</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #D9D3C7">Offline – prices as of 2 h ago. Cart is saved.</span></span>
+<button style="height: 48px; padding: 0 14px; border-radius: 24px; border: 1.5px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">पुन्हा</button>
+</div>
+</sc-if>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 16px 4px">
+<button style="height: 48px; flex: 0 0 auto; padding: 0 14px 0 12px; border-radius: 24px; border: 1.5px solid #23201A; background: #FFFFFF; color: #23201A; font-family: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>फिल्टर</button>
+<button aria-pressed="true" style="height: 48px; flex: 0 0 auto; padding: 0 12px 0 16px; border-radius: 24px; border: 0; background: #2E6B34; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">पीक: कापूस<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button style="height: 48px; flex: 0 0 auto; padding: 0 12px 0 16px; border-radius: 24px; border: 1.5px solid #DCD3C1; background: #FFFFFF; color: #23201A; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">ब्रँड<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button style="height: 48px; flex: 0 0 auto; padding: 0 12px 0 16px; border-radius: 24px; border: 1.5px solid #DCD3C1; background: #FFFFFF; color: #23201A; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">पॅक साइझ<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button style="height: 48px; flex: 0 0 auto; padding: 0 12px 0 16px; border-radius: 24px; border: 1.5px solid #DCD3C1; background: #FFFFFF; color: #23201A; font-family: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer">किंमत<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 16px">
+<span style="font-size: 15px; font-weight: 600; line-height: 20px; color: #5E574B">{{countText}}</span>
+<button style="height: 48px; padding: 0 8px; border: 0; background: transparent; color: #23201A; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>क्रम: लोकप्रिय</button>
+</div>
+
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="लोड होत आहे · Loading" style="padding: 4px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ skeletons }}" as="k" hint-placeholder-count="4">
+<div style="height: 146px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 12px; display: flex; gap: 12px">
+<div style="width: 96px; height: 120px; flex: 0 0 96px; border-radius: 12px; background: #EFEAE0"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+<div style="width: 90%; height: 16px; border-radius: 8px; background: #EFEAE0"></div>
+<div style="width: 70%; height: 12px; border-radius: 6px; background: #F4F0E8"></div>
+<div style="width: 40%; height: 20px; border-radius: 10px; background: #F4F0E8"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto"><div style="width: 64px; height: 22px; border-radius: 8px; background: #EFEAE0"></div><div style="width: 80px; height: 44px; border-radius: 12px; background: #EFEAE0"></div></div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 4px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="5">
+<article style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 12px; display: flex; gap: 12px">
+<a href="ProductDetail.dc.html" aria-label="{{ p.name }}" style="position: relative; width: 96px; height: 120px; flex: 0 0 96px; border-radius: 12px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ p.isBottle }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="56" height="74" viewBox="0 0 64 80" style="opacity: {{p.imgOpacity}}"><rect x="24" y="2" width="16" height="10" rx="2" fill="#23201A"/><rect x="26.5" y="12" width="11" height="6" fill="{{p.c1}}"/><rect x="12" y="18" width="40" height="60" rx="9" fill="{{p.c1}}"/><rect x="16" y="30" width="32" height="36" rx="4" fill="#FFFFFF"/><rect x="20" y="35" width="24" height="5" rx="2.5" fill="{{p.c1}}"/><rect x="20" y="44" width="16" height="3" rx="1.5" fill="#CFC6B5"/><rect x="20" y="50" width="20" height="3" rx="1.5" fill="#CFC6B5"/></svg></sc-if>
+<sc-if value="{{ p.isPouch }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="60" height="76" viewBox="0 0 64 80" style="opacity: {{p.imgOpacity}}"><path d="M12 8h40l3 68H9z" fill="{{p.c1}}"/><rect x="12" y="8" width="40" height="7" fill="{{p.c2}}"/><rect x="16" y="26" width="32" height="34" rx="4" fill="#FFFFFF"/><rect x="20" y="31" width="24" height="5" rx="2.5" fill="{{p.c1}}"/><rect x="20" y="40" width="16" height="3" rx="1.5" fill="#CFC6B5"/><rect x="20" y="46" width="20" height="3" rx="1.5" fill="#CFC6B5"/></svg></sc-if>
+<span style="position: absolute; left: 6px; top: 6px; display: flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0 8px 0 4px; border-radius: 12px; background: #FFFFFF; border: 1px solid #EAE3D4; font-size: 12px; font-weight: 700; line-height: 14px; color: #23201A"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 15 8 8 15 1 8z" fill="#FFFFFF"/><path d="M1 8h14l-7 7z" fill="{{p.toxColor}}"/><path d="M8 1 15 8 8 15 1 8z" fill="none" stroke="#23201A" stroke-width="1"/></svg>{{p.toxShort}}</span>
+</a>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a href="ProductDetail.dc.html" style="text-decoration: none; color: #23201A; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700; line-height: 22px">{{p.name}}</span><span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">{{p.ai}}</span></a>
+<span style="align-self: flex-start; height: 26px; box-sizing: border-box; padding: 0 10px; border-radius: 13px; background: {{p.badgeBg}}; color: {{p.badgeFg}}; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{p.dot}}"></span>{{p.badge}}</span>
+<sc-if value="{{ p.inStock }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 20px; font-weight: 800; line-height: 24px">₹{{p.price}}</span><s style="font-size: 13px; line-height: 16px; color: #5E574B">MRP ₹{{p.mrp}}</s></span>
+<sc-if value="{{ p.notAdded }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.add }}" aria-label="{{ p.addLabel }}" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 0; background: #2E6B34; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>जोडा</button></sc-if>
+<sc-if value="{{ p.isAdded }}" hint-placeholder-val="{{ false }}"><span style="height: 48px; padding: 0 12px; border-radius: 12px; background: #E8F1E6; color: #1F4A24; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>जोडले</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ p.isOut }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14px; font-weight: 600; line-height: 18px; color: #5E574B">₹{{p.price}} · MRP ₹{{p.mrp}}</span>
+<div style="display: flex; gap: 8px; margin-top: auto">
+<sc-if value="{{ p.notNotified }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.notify }}" style="flex: 1; height: 48px; border-radius: 12px; border: 1.5px solid #2E6B34; background: #FFFFFF; color: #2E6B34; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>मला कळवा</button></sc-if>
+<sc-if value="{{ p.notified }}" hint-placeholder-val="{{ false }}"><span style="flex: 1; height: 48px; border-radius: 12px; background: #E8F1E6; color: #1F4A24; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>आल्यावर कळवू</span></sc-if>
+<button aria-label="दुकानाला विचारा · Ask the shop" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; border: 0; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></button>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #5E574B; text-align: center">किंमती व विषारीपणा रंग नमुना आहेत · Prices and label colours are sample data</p>
+</div>
+</sc-if>
+</main>
+
+<nav aria-label="मुख्य मेनू · Main menu" style="position: relative; height: 80px; flex: 0 0 80px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #EAE3D4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">मुख्य</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Home</span></a>
+<a href="Category.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #1F4A24"><span style="width: 56px; height: 30px; border-radius: 15px; background: #E8F1E6; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span style="font-size: 14px; font-weight: 700; line-height: 18px">प्रकार</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Categories</span></a>
+<a href="#" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #23201A"><span style="position: absolute; top: -24px; left: 50%; margin-left: -30px; width: 60px; height: 60px; box-sizing: border-box; border-radius: 30px; background: #F2B705; border: 4px solid #FBF8F1; box-shadow: 0 4px 12px rgba(60,40,0,0.2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16zM4 20l6-6M13 8v5M10.5 10.5h5"/></svg></span><span style="font-size: 14px; font-weight: 700; line-height: 18px">पीक सल्ला</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #5E574B">Crop Doctor</span></a>
+<a href="Cart.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="position: relative; width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2M9 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/></svg><span style="position: absolute; top: -4px; right: 6px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 10px; background: #F2B705; color: #23201A; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center">{{cartCount}}</span></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">कार्ट</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Cart</span></a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px; text-decoration: none; color: #5E574B"><span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a1 1 0 0 1 1-1h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h12M9 7h6M9 10h4"/></svg></span><span style="font-size: 14px; font-weight: 600; line-height: 18px">खाते</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Khata</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["list","loading","offline"],"default":"list"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const view = this.props.view ?? 'list';
+    const added = s.added || {};
+    const notified = s.notified || {};
+    const cart = s.cart ?? 2;
+    const TOX = { yellow: ['#F6D10E', 'पिवळा'], blue: ['#1D5FB4', 'निळा'], green: ['#2E9E48', 'हिरवा'], red: ['#D7261E', 'लाल'] };
+    const STOCK = {
+      in: ['स्टॉकमध्ये', '#E8F1E6', '#1F4A24', '#2E6B34'],
+      low: ['फक्त 3 शिल्लक', '#FDECE3', '#8A2C08', '#C2410C'],
+      out: ['स्टॉक नाही · Out of stock', '#ECE6DA', '#4A443A', '#8A8275']
+    };
+    const raw = [
+      { id: 'imida', name: 'इमिडाक्लोप्रिड 17.8% SL', ai: 'Imidacloprid 17.8% SL · 250 ml', price: '245', mrp: '290', tox: 'yellow', stock: 'in', kind: 'bottle', c1: '#2D4E7A', tint: '#EAF0F7' },
+      { id: 'ema', name: 'इमामेक्टिन बेंझोएट 5% SG', ai: 'Emamectin Benzoate 5% SG · 100 g', price: '285', mrp: '340', tox: 'yellow', stock: 'low', kind: 'pouch', c1: '#5B4B8A', c2: '#43376A', tint: '#F0EDF6' },
+      { id: 'ctpr', name: 'क्लोरँट्रानिलिप्रोल 18.5% SC', ai: 'Chlorantraniliprole 18.5% SC · 60 ml', price: '820', mrp: '950', tox: 'green', stock: 'out', kind: 'bottle', c1: '#7A6A3A', tint: '#EFEDE8' },
+      { id: 'thia', name: 'थायामेथोक्झाम 25% WG', ai: 'Thiamethoxam 25% WG · 100 g', price: '210', mrp: '250', tox: 'blue', stock: 'in', kind: 'pouch', c1: '#1F6F78', c2: '#17545B', tint: '#EAF2F2' },
+      { id: 'aceta', name: 'ॲसिटामिप्रिड 20% SP', ai: 'Acetamiprid 20% SP · 100 g', price: '180', mrp: '220', tox: 'blue', stock: 'in', kind: 'pouch', c1: '#8C5A2B', c2: '#6B4423', tint: '#F3EBE2' }
+    ];
+    const items = raw.map((o) => {
+      const st = STOCK[o.stock];
+      const t = TOX[o.tox];
+      const out = o.stock === 'out';
+      return Object.assign({}, o, {
+        isBottle: o.kind === 'bottle', isPouch: o.kind === 'pouch',
+        toxColor: t[0], toxShort: t[1],
+        badge: st[0], badgeBg: st[1], badgeFg: st[2], dot: st[3],
+        inStock: !out, isOut: out, imgOpacity: out ? 0.45 : 1,
+        isAdded: !!added[o.id], notAdded: !added[o.id], addLabel: o.name + ' कार्टमध्ये जोडा',
+        add: () => this.setState({ cart: cart + 1, added: Object.assign({}, added, { [o.id]: true }) }),
+        notified: !!notified[o.id], notNotified: !notified[o.id],
+        notify: () => this.setState({ notified: Object.assign({}, notified, { [o.id]: true }) })
+      });
+    });
+    return {
+      isOffline: view === 'offline',
+      isLoading: view === 'loading',
+      showList: view !== 'loading',
+      countText: view === 'loading' ? 'शोधत आहे… · Loading' : items.length + ' उत्पादने · कापसासाठी',
+      skeletons: [1, 2, 3, 4].map((n) => ({ n })),
+      items,
+      cartCount: cart
+    };
+  }
+}
+</script>
+</body>
+</html>

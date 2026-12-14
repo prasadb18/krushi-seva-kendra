@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Login · मोबाइल नंबर आणि OTP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#2E6B34}a:hover{color:#1F4A24}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A">
+<svg aria-hidden="true" width="390" height="200" viewBox="0 0 390 200" style="position: absolute; left: 0; top: 0" fill="none" stroke="#2E6B34" stroke-opacity="0.08" stroke-width="1.5"><path d="M-40 0 360 200M40 0 390 175M120 0 390 135M200 0 390 95M-40 60 240 200M-40 120 120 200"/></svg>
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 0">
+<a href="Splash.dc.html" aria-label="मागे · Back" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #23201A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<a href="Splash.dc.html" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 24px; border: 1.5px solid #DCD3C1; background: #FFFFFF; color: #23201A; text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600">मराठी<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+</div>
+
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span>
+<h1 style="margin: 12px 0 0; font-size: 28px; line-height: 34px; font-weight: 700">मोबाइल नंबर टाका</h1>
+<span style="font-size: 15px; font-weight: 500; line-height: 20px; color: #5E574B">Enter your mobile number</span>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: #5E574B">आम्ही या नंबरवर OTP पाठवू. पासवर्ड लागत नाही.</p>
+<label style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; font-weight: 700; line-height: 20px">मोबाइल नंबर <span style="font-size: 13px; font-weight: 500; color: #5E574B">· Mobile number</span></span>
+<span style="height: 60px; box-sizing: border-box; border: 2px solid #2E6B34; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; overflow: hidden">
+<span style="height: 100%; padding: 0 14px; display: flex; align-items: center; background: #F3EBE2; color: #4F3219; font-size: 20px; font-weight: 700; border-right: 1px solid #DCD3C1">+91</span>
+<input type="tel" autocomplete="tel-national" placeholder="98765 43210" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0 14px; font-family: inherit; font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: #23201A; background: transparent">
+</span>
+</label>
+<button onClick="{{ toOtp }}" style="margin-top: 16px; height: 56px; border-radius: 14px; border: 0; background: #2E6B34; color: #FFFFFF; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 18px; font-weight: 700; line-height: 22px">OTP पाठवा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Send OTP by SMS</span></button>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; margin: 6px 0; color: #5E574B; font-size: 14px"><span style="flex: 1; height: 1px; background: #EAE3D4"></span>किंवा · or<span style="flex: 1; height: 1px; background: #EAE3D4"></span></div>
+<button onClick="{{ toOtp }}" style="height: 56px; border-radius: 14px; border: 1.5px solid #2E6B34; background: #FFFFFF; color: #2E6B34; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg><span style="display: flex; flex-direction: column; align-items: flex-start"><span style="font-size: 17px; font-weight: 700; line-height: 21px">WhatsApp वर OTP मिळवा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Get OTP on WhatsApp</span></span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: #FDF1C7; color: #8A5A00; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1zM8 11h.01M12 11h.01M16 11h.01"/></svg></span>
+<h1 style="margin: 12px 0 0; font-size: 28px; line-height: 34px; font-weight: 700">OTP टाका</h1>
+<span style="font-size: 15px; font-weight: 500; line-height: 20px; color: #5E574B">Enter the 6-digit code</span>
+<div style="margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 16px; line-height: 24px; color: #5E574B"><span>+91 98765 43210 वर पाठवला</span><button onClick="{{ toPhone }}" style="height: 40px; padding: 0 4px; border: 0; background: transparent; color: #2E6B34; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: underline">नंबर बदला</button></div>
+<div role="group" aria-label="OTP" style="margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ otp }}" as="d" hint-placeholder-count="6">
+<span style="height: 64px; box-sizing: border-box; border-radius: 14px; border: {{d.border}}; background: {{d.bg}}; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">{{d.v}}</span>
+</sc-for>
+</div>
+<span style="margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 20px; color: #5E574B"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM12 7v5l3 2"/></svg>पुन्हा पाठवा 00:24 मध्ये · Resend in 24 s</span>
+<a href="FarmProfile.dc.html" style="margin-top: 16px; height: 56px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 18px; font-weight: 700; line-height: 22px">पडताळा व पुढे चला</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Verify and continue</span></a>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 24px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 20px">मदत हवी?</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">दुकानाला विचारा · [Phone]</span></span>
+<button aria-label="WhatsApp वर विचारा · WhatsApp the shop" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg></button>
+<button aria-label="दुकानाला कॉल करा · Call the shop" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: #F2B705; color: #23201A; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["phone","otp"],"default":"phone"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const step = s.step || this.props.step || 'phone';
+    const digits = ['4', '8', '2', '7', '', ''];
+    return {
+      isPhone: step === 'phone',
+      isOtp: step === 'otp',
+      toOtp: () => this.setState({ step: 'otp' }),
+      toPhone: () => this.setState({ step: 'phone' }),
+      otp: digits.map((v, k) => ({
+        v,
+        border: k === 4 ? '2px solid #2E6B34' : (v ? '1.5px solid #B9B0A0' : '1.5px solid #DCD3C1'),
+        bg: k === 4 ? '#E8F1E6' : '#FFFFFF'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

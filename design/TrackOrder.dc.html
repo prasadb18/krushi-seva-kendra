@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Track order and history · माझ्या ऑर्डर</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#2E6B34}a:hover{color:#1F4A24}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A; display: flex; flex-direction: column">
+
+<header style="height: 72px; flex: 0 0 72px; box-sizing: border-box; padding: 12px 12px 8px 8px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #EAE3D4">
+<a href="Main.dc.html" aria-label="मागे · Back" style="width: 48px; height: 48px; flex: 0 0 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #23201A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="margin: 0; flex: 1; display: flex; flex-direction: column"><span style="font-size: 21px; font-weight: 700; line-height: 26px">माझ्या ऑर्डर</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">My orders</span></h1>
+</header>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<div style="padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+
+<section aria-label="चालू ऑर्डर · Current order" style="background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 20px; font-weight: 800; line-height: 26px">#NP-1042</span><span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">उद्या मंगळ 15 · सकाळी 8–11 · वडगाव</span></span>
+<span style="flex: 0 0 auto; padding: 4px 10px; border-radius: 12px; background: {{pillBg}}; color: {{pillFg}}; font-size: 14px; font-weight: 700; line-height: 20px">{{pill}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+<li style="display: flex; gap: 14px">
+<span style="display: flex; flex-direction: column; align-items: center; width: 32px; flex: 0 0 32px">
+<span style="width: 32px; height: 32px; box-sizing: border-box; border-radius: 16px; background: {{st.dotBg}}; border: {{st.dotBorder}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ st.done }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+<sc-if value="{{ st.current }}" hint-placeholder-val="{{ false }}"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFFFFF"></span></sc-if>
+</span>
+<sc-if value="{{ st.hasLine }}" hint-placeholder-val="{{ true }}"><span style="width: 3px; flex: 1; min-height: 28px; background: {{st.line}}; border-radius: 2px"></span></sc-if>
+</span>
+<span style="display: flex; flex-direction: column; padding: 4px 0 18px"><span style="font-size: 17px; font-weight: {{st.weight}}; line-height: 22px; color: {{st.fg}}">{{st.mr}}</span><span style="font-size: 13px; font-weight: 500; line-height: 18px; color: #5E574B">{{st.en}} · {{st.when}}</span></span>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #F6F1E7; border-radius: 12px; padding: 10px 12px">
+<span style="font-size: 15px; font-weight: 600; line-height: 20px">3 वस्तू · ₹2,289 · UPI भरले</span>
+<button style="height: 40px; padding: 0 4px; border: 0; background: transparent; color: #2E6B34; font-family: inherit; font-size: 15px; font-weight: 700; text-decoration: underline">बिल पहा</button>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; height: 48px; border-radius: 14px; border: 0; background: #2E6B34; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>WhatsApp</button>
+<button style="flex: 1; height: 48px; border-radius: 14px; border: 1.5px solid #2E6B34; background: #FFFFFF; color: #2E6B34; font-family: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>कॉल करा</button>
+</div>
+</section>
+
+<h2 style="margin: 8px 0 0; display: flex; flex-direction: column"><span style="font-size: 20px; font-weight: 700; line-height: 26px">मागील ऑर्डर</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">Past orders</span></h2>
+<sc-for list="{{ past }}" as="o" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border: 1px solid #EAE3D4; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 20px">{{o.no}} · {{o.date}}</span><span style="font-size: 15px; line-height: 21px; color: #5E574B">{{o.items}}</span></span>
+<span style="flex: 0 0 auto; padding: 2px 8px; border-radius: 10px; background: #E8F1E6; color: #1F4A24; font-size: 13px; font-weight: 700; line-height: 20px">{{o.status}}</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 800; line-height: 22px">₹{{o.total}}</span><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">{{o.pay}}</span></span>
+<a href="Cart.dc.html" style="height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1.5px solid #6B4423; color: #6B4423; text-decoration: none; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 3v4h-4M20 12a8 8 0 0 1-14 5.3M4 21v-4h4"/></svg><span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 20px">पुन्हा मागवा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Reorder</span></span></a>
+</div>
+</article>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"int","min":1,"max":4,"default":2},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const stage = Math.min(4, Math.max(1, Number(this.props.stage ?? 2)));
+    const S = [
+      { mr: 'ऑर्डर दिली', en: 'Placed', done: '14 डिसें., दुपारी 2:40', now: 'आत्ताच' },
+      { mr: 'पॅक झाली', en: 'Packed', done: '14 डिसें., संध्या 6:10', now: 'दुकान पॅक करत आहे' },
+      { mr: 'गावाकडे निघाली', en: 'Out for delivery', done: '15 डिसें., सकाळी 8:20', now: 'गाडी वाटेत आहे' },
+      { mr: 'पोहोचली', en: 'Delivered', done: '15 डिसें., सकाळी 9:05', now: 'पोहोचली' }
+    ];
+    const pills = ['ऑर्डर दिली', 'पॅक होत आहे', 'वाटेत', 'पोहोचली'];
+    const steps = S.map((x, k) => {
+      const n = k + 1;
+      const done = n < stage || (n === stage && stage === 4);
+      const current = n === stage && stage < 4;
+      return {
+        mr: x.mr, en: x.en,
+        when: done ? x.done : (current ? x.now : 'बाकी'),
+        done, current,
+        dotBg: done ? '#2E6B34' : (current ? '#F2B705' : '#FFFFFF'),
+        dotBorder: done || current ? '0' : '2px solid #B9B0A0',
+        line: n < stage ? '#2E6B34' : '#EAE3D4',
+        hasLine: n < 4,
+        weight: done || current ? '700' : '500',
+        fg: done || current ? '#23201A' : '#5E574B'
+      };
+    });
+    return {
+      steps,
+      pill: pills[stage - 1],
+      pillBg: stage === 4 ? '#E8F1E6' : '#FDF1C7',
+      pillFg: stage === 4 ? '#1F4A24' : '#5C3D00',
+      past: [
+        { no: '#NP-0987', date: '12 नोव्हें.', items: 'DAP 50 kg, युरिया 45 kg', status: 'पोहोचली', total: '1,617', pay: 'UPI' },
+        { no: '#NP-0941', date: '28 ऑक्टो.', items: 'इमामेक्टिन बेंझोएट 5% SG · 100 g × 2', status: 'दुकानातून घेतली', total: '570', pay: 'रोख' },
+        { no: '#NP-0902', date: '3 सप्टें.', items: '12V 12Ah स्प्रेअर बॅटरी', status: 'पोहोचली', total: '1,150', pay: 'खात्यात' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

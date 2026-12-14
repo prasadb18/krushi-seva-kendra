@@ -1,31 +1,42 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, font, space, TAP } from '@/theme';
+import { colors, space, TAP, type } from '@/theme';
+import { Icon } from './Icon';
 
-type Props = { label: string; selected?: boolean; onPress: () => void };
+type Props = {
+  label: string;
+  selected?: boolean;
+  onPress: () => void;
+  dropdown?: boolean; // filter chip that opens a picker (chevron)
+};
 
-export function Chip({ label, selected, onPress }: Props) {
+// Filter chip: selected = filled Leaf, default = outlined.
+// ponytail: the design's × on a selected filter chip comes with the Category screen's filters.
+export function Chip({ label, selected, onPress, dropdown }: Props) {
+  const trailing = dropdown ? 'chevronDown' : null;
+  const fg = selected ? colors.onPrimary : colors.text;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[styles.chip, selected && styles.selected]}
+      style={[styles.chip, selected ? styles.selected : styles.default, !trailing && { paddingRight: space.lg }]}
     >
-      <Text style={[styles.label, selected && { color: colors.onPrimary }]}>{label}</Text>
+      <Text style={[type.label, { color: fg }]}>{label}</Text>
+      {trailing && <Icon name={trailing} size={18} color={fg} strokeWidth={2.2} />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: TAP,
-    paddingHorizontal: space.lg,
+    height: TAP,
+    paddingLeft: space.lg,
+    paddingRight: space.md,
     borderRadius: TAP / 2,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
-  selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  label: { ...font.body, color: colors.text },
+  selected: { backgroundColor: colors.primary },
+  default: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.borderStrong },
 });

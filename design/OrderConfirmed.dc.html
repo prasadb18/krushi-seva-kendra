@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Order confirmed · ऑर्डर मिळाली</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#2E6B34}a:hover{color:#1F4A24}
+button{cursor:pointer}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF8F1; font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif; color: #23201A">
+<div style="position: relative; height: 330px; background: #2E6B34; color: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding-bottom: 40px; box-sizing: border-box">
+<svg aria-hidden="true" width="390" height="330" viewBox="0 0 390 330" style="position: absolute; left: 0; top: 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"><path d="M-160 330 180 190M-60 330 186 190M40 330 192 190M140 330 198 190M240 330 204 190M340 330 210 190M440 330 216 190M540 330 222 190M0 190Q195 178 390 190"/></svg>
+<a href="Main.dc.html" aria-label="बंद करा · Close" style="position: absolute; top: 12px; left: 12px; width: 48px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+<span style="position: relative; width: 96px; height: 96px; border-radius: 48px; background: #FFFFFF; color: #2E6B34; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 12px rgba(255,255,255,0.14); animation: pop 600ms ease-out both; margin-bottom: 16px"><svg aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<h1 style="position: relative; margin: 0; font-size: 30px; line-height: 36px; font-weight: 800">ऑर्डर मिळाली!</h1>
+<span style="position: relative; font-size: 15px; font-weight: 500; line-height: 20px; color: #D8E6D5">Order placed · दुकान लवकरच पॅक करेल</span>
+<span style="position: relative; margin-top: 8px; padding: 2px 12px; border-radius: 12px; background: #F2B705; color: #23201A; font-size: 15px; font-weight: 800; line-height: 22px; letter-spacing: 0.02em">#NP-1042</span>
+</div>
+
+<section style="position: relative; margin: -40px 16px 0; background: #FFFFFF; border-radius: 20px; box-shadow: 0 1px 2px rgba(60,40,20,0.08), 0 8px 20px rgba(60,40,20,0.1); padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #F3EBE2; color: #6B4423; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">डिलिव्हरी · Delivery</span><span style="font-size: 16px; font-weight: 700; line-height: 22px">उद्या मंगळ 15 · सकाळी 8–11 · वडगाव</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 20px; background: #E8F1E6; color: #2E6B34; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">UPI</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500; line-height: 16px; color: #5E574B">पेमेंट · Payment</span><span style="font-size: 16px; font-weight: 700; line-height: 22px">₹2,289 भरले · 3 वस्तू</span></span>
+</div>
+<div style="height: 1px; background: #EAE3D4"></div>
+<ol aria-label="ऑर्डरची स्थिती · Order status" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative">
+<span aria-hidden="true" style="position: absolute; top: 13px; left: 12.5%; right: 12.5%; height: 3px; background: #EAE3D4; border-radius: 2px"></span>
+<li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span style="width: 28px; height: 28px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 14px; font-weight: 700; line-height: 18px">ऑर्डर दिली</span></li>
+<li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #B9B0A0"></span><span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">पॅक</span></li>
+<li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #B9B0A0"></span><span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">निघाली</span></li>
+<li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 2px solid #B9B0A0"></span><span style="font-size: 14px; font-weight: 500; line-height: 18px; color: #5E574B">पोहोचली</span></li>
+</ol>
+</section>
+
+<div style="margin: 16px 16px 0; display: flex; gap: 10px; align-items: flex-start; background: #FDECE3; color: #8A2C08; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 22px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="flex: 0 0 20px; margin-top: 1px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>कीटकनाशक वापरण्यापूर्वी लेबल वाचा. फवारताना हातमोजे व मास्क वापरा.</span></div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 20px; display: flex; flex-direction: column; gap: 10px">
+<a href="TrackOrder.dc.html" style="height: 56px; border-radius: 14px; background: #2E6B34; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 18px; font-weight: 700; line-height: 22px">ऑर्डर ट्रॅक करा</span><span style="font-size: 12px; font-weight: 500; line-height: 14px; color: #D8E6D5">Track order</span></a>
+<button style="height: 56px; border-radius: 14px; border: 1.5px solid #2E6B34; background: #FFFFFF; color: #2E6B34; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.4zM9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg><span style="display: flex; flex-direction: column; align-items: flex-start"><span style="font-size: 17px; font-weight: 700; line-height: 21px">GST बिल WhatsApp वर</span><span style="font-size: 12px; font-weight: 500; line-height: 14px">Get bill on WhatsApp</span></span></button>
+<a href="Main.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">मुख्यपृष्ठावर जा · Home</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

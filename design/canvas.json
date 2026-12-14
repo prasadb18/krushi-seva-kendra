@@ -1,0 +1,30 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-14T08:07:00Z" },
+  "title": "New Pankaj Krushi Seva Kendra — App",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 1600, "y": 0, "w": 390, "h": 844, "title": "03 Home · मुख्यपृष्ठ", "is_interactive": true, "radius": 32 },
+    "ProductDetail.dc.html": { "x": 2540, "y": 0, "w": 390, "h": 844, "title": "05 Product detail · उत्पादन माहिती", "is_interactive": true, "radius": 32 },
+    "DesignSystem.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 6150, "title": "00 Design system · डिझाइन सिस्टम" },
+    "Splash.dc.html": { "x": 1600, "y": -1264, "w": 390, "h": 844, "title": "01 Splash + language · भाषा", "is_interactive": true, "radius": 32 },
+    "Login.dc.html": { "x": 2070, "y": -1264, "w": 390, "h": 844, "title": "02 Login · मोबाइल + OTP", "is_interactive": true, "radius": 32 },
+    "FarmProfile.dc.html": { "x": 2540, "y": -1264, "w": 390, "h": 844, "title": "02b Farm profile · शेताची माहिती", "is_interactive": true, "radius": 32 },
+    "Category.dc.html": { "x": 2070, "y": 0, "w": 390, "h": 844, "title": "04 Category list · कीटकनाशके", "is_interactive": true, "radius": 32 },
+    "Cart.dc.html": { "x": 3010, "y": 0, "w": 390, "h": 844, "title": "07 Cart · कार्ट", "is_interactive": true, "radius": 32 },
+    "Checkout.dc.html": { "x": 3480, "y": 0, "w": 390, "h": 844, "title": "07b Checkout · ऑर्डर पूर्ण करा", "is_interactive": true, "radius": 32 },
+    "OrderConfirmed.dc.html": { "x": 3950, "y": 0, "w": 390, "h": 844, "title": "08 Order confirmed · ऑर्डर मिळाली", "is_interactive": true, "radius": 32 },
+    "TrackOrder.dc.html": { "x": 4420, "y": 0, "w": 390, "h": 844, "title": "08b Track + history · माझ्या ऑर्डर", "is_interactive": true, "radius": 32 },
+    "CategoryLoading.dc.html": { "x": 1600, "y": 1264, "w": 390, "h": 844, "title": "State · Loading skeleton", "is_interactive": true, "radius": 32 },
+    "CategoryOffline.dc.html": { "x": 2070, "y": 1264, "w": 390, "h": 844, "title": "State · Offline, saved catalogue", "is_interactive": true, "radius": 32 },
+    "CartEmpty.dc.html": { "x": 2540, "y": 1264, "w": 390, "h": 844, "title": "State · Empty cart", "is_interactive": true, "radius": 32 }
+  },
+  "order": ["Main.dc.html", "Splash.dc.html", "Login.dc.html", "FarmProfile.dc.html", "Category.dc.html", "ProductDetail.dc.html", "Cart.dc.html", "Checkout.dc.html", "OrderConfirmed.dc.html", "TrackOrder.dc.html", "CategoryLoading.dc.html", "CategoryOffline.dc.html", "CartEmpty.dc.html", "DesignSystem.dc.html"],
+  "notes": {
+    "t_onb": { "x": 1600, "y": -1564, "text": "Onboarding · सुरुवात", "kind": "title1", "maxW": 1330 },
+    "t_app": { "x": 1600, "y": -300, "text": "Shopping flow · खरेदी", "kind": "title1", "maxW": 3210 },
+    "t_states": { "x": 1600, "y": 964, "text": "States · स्थिती", "kind": "title1", "maxW": 1330 }
+  },
+  "designSystems": []
+}
