@@ -1,0 +1,28 @@
+import type { mr } from './mr';
+
+export const en: typeof mr = {
+  'app.name': 'Krushi Seva Kendra',
+  'tab.home': 'Home',
+  'tab.doctor': 'Crop Doctor',
+  'tab.cart': 'Cart',
+  'tab.khata': 'Khata',
+  'tab.profile': 'Profile',
+  'common.comingSoon': 'Coming soon',
+  'common.addToCart': 'Add to cart',
+  'common.increase': 'Increase',
+  'common.decrease': 'Decrease',
+  'common.sample': 'Sample',
+  'home.greeting': 'Hello!',
+  'product.mrp': 'MRP ₹{amount}',
+  'toxicity.red': 'Extremely toxic',
+  'toxicity.yellow': 'Highly toxic',
+  'toxicity.blue': 'Moderately toxic',
+  'toxicity.green': 'Slightly toxic',
+  'safety.title': 'Safety information',
+  'safety.dose': 'Dose',
+  'safety.waiting': 'Do not harvest for {days} days after spraying',
+  'safety.ppe': 'Wear gloves, mask and full clothing while spraying.',
+  'safety.children': 'Keep away from children and animals.',
+  'safety.label': 'Read the pack label before use.',
+  'profile.language': 'Language',
+};

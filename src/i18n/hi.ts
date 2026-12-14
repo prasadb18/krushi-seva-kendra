@@ -1,0 +1,28 @@
+import type { mr } from './mr';
+
+export const hi: typeof mr = {
+  'app.name': 'कृषि सेवा केंद्र',
+  'tab.home': 'होम',
+  'tab.doctor': 'फसल डॉक्टर',
+  'tab.cart': 'कार्ट',
+  'tab.khata': 'खाता',
+  'tab.profile': 'प्रोफ़ाइल',
+  'common.comingSoon': 'जल्द आ रहा है',
+  'common.addToCart': 'कार्ट में डालें',
+  'common.increase': 'बढ़ाएं',
+  'common.decrease': 'घटाएं',
+  'common.sample': 'नमूना',
+  'home.greeting': 'नमस्ते!',
+  'product.mrp': 'MRP ₹{amount}',
+  'toxicity.red': 'अत्यंत विषैला',
+  'toxicity.yellow': 'अत्यधिक विषैला',
+  'toxicity.blue': 'मध्यम विषैला',
+  'toxicity.green': 'कम विषैला',
+  'safety.title': 'सुरक्षा जानकारी',
+  'safety.dose': 'मात्रा',
+  'safety.waiting': 'छिड़काव के बाद {days} दिन तक कटाई न करें',
+  'safety.ppe': 'छिड़काव करते समय दस्ताने, मास्क और पूरे कपड़े पहनें।',
+  'safety.children': 'बच्चों और पशुओं से दूर रखें।',
+  'safety.label': 'उपयोग से पहले पैकेट पर लिखे निर्देश पढ़ें।',
+  'profile.language': 'भाषा',
+};
